@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 15% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 15% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 15% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 18 95% 54%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 35 90% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 15% 16%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 18 95% 54%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 18 95% 54%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 15% 10%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 18 95% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 16%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 18 95% 54%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 35 90% 55%;
+    --warning-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    @apply bg-gradient-to-r from-[hsl(18,95%,54%)] to-[hsl(0,85%,50%)];
+  }
+
+  .gradient-primary-hover {
+    @apply bg-gradient-to-r from-[hsl(18,95%,60%)] to-[hsl(0,85%,56%)];
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(18 95% 54% / 0.3), 0 0 60px hsl(18 95% 54% / 0.1);
+  }
+
+  .glow-primary-sm {
+    box-shadow: 0 0 10px hsl(18 95% 54% / 0.2);
+  }
+
+  .card-glossy {
+    @apply bg-card border border-border rounded-xl;
+    background: linear-gradient(145deg, hsl(220 15% 14%), hsl(220 15% 10%));
+  }
+
+  .card-glossy-hover {
+    @apply card-glossy transition-all duration-300;
+  }
+
+  .card-glossy-hover:hover {
+    border-color: hsl(18 95% 54% / 0.4);
+    box-shadow: 0 0 15px hsl(18 95% 54% / 0.1);
+    transform: translateY(-2px);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent gradient-primary;
+  }
+}
